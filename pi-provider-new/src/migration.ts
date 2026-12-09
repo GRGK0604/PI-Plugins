@@ -86,7 +86,7 @@ function migrateCandidate(candidate: ParsedConfig): NewConfig {
 }
 
 function configRecoveryGuidance(): string {
-	return " Run /new recover to recover settings from config backups.";
+	return " Run /new-api recover to recover settings from config backups.";
 }
 
 /** Archive an invalid config and replace it with a valid empty canonical config. */

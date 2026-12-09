@@ -1,6 +1,6 @@
 # pi-provider-new
 
-将 [pi](https://github.com/earendil-works/pi) 连接到一个或多个自托管的 [New](https://github.com/QuantumNous/new-api) 网关。扩展要求 Pi Coding Agent 为 **v0.84.0 或更高版本**。
+将 [pi](https://github.com/earendil-works/pi) 连接到一个或多个自托管的 [New](https://github.com/QuantumNous/new-api-api) 网关。扩展要求 Pi Coding Agent 为 **v0.84.0 或更高版本**。
 
 每个网关都会在 pi 中注册为独立的命名 provider。扩展可以：
 
@@ -32,7 +32,7 @@ pi install ./PI-Plugins/pi-provider-new
 使用网关根地址添加 provider，不要包含 `/v1`：
 
 ```text
-pi> /new add my_gateway
+pi> /new-api add my_gateway
 Base URL: https://ai.example.com
 Provider "my_gateway" added. Run /login my_gateway to enter its API key; Pi will then discover its models.
 ```
@@ -53,16 +53,16 @@ pi> /login my_gateway
 
 | 命令 | 说明 |
 |---|---|
-| `/new add <name>` | 添加并立即注册 New 网关，然后提示输入网关根地址。 |
-| `/new remove [name]` | 注销 provider 并删除扩展配置；请先运行 `/logout <name>`。 |
-| `/new list` | 显示各 provider 的地址、认证状态、模型数量和启用状态。 |
-| `/new model [provider] <模型ID[,模型ID...]>` | 设置 `/model` 中显示的精确模型 ID；不提供 ID 时打开编辑输入框。 |
-| `/new generate` | 为已经发现但 pi 尚不认识的模型生成可编辑的 `modelOverrides` 模板。 |
-| `/new recover` | 启动配置和模型元数据的引导恢复流程。 |
+| `/new-api add <name>` | 添加并立即注册 New 网关，然后提示输入网关根地址。 |
+| `/new-api remove [name]` | 注销 provider 并删除扩展配置；请先运行 `/logout <name>`。 |
+| `/new-api list` | 显示各 provider 的地址、认证状态、模型数量和启用状态。 |
+| `/new-api model [provider] <模型ID[,模型ID...]>` | 设置 `/model` 中显示的精确模型 ID；不提供 ID 时打开编辑输入框。 |
+| `/new-api generate` | 为已经发现但 pi 尚不认识的模型生成可编辑的 `modelOverrides` 模板。 |
+| `/new-api recover` | 启动配置和模型元数据的引导恢复流程。 |
 
-在 `/new model` 后输入 `all` 可显示所有发现的模型，输入 `none` 可隐藏全部模型。配置了多个 provider 时，若未指定 provider，命令会先让你选择。
+在 `/new-api model` 后输入 `all` 可显示所有发现的模型，输入 `none` 可隐藏全部模型。配置了多个 provider 时，若未指定 provider，命令会先让你选择。
 
-例如，`/new model my_gateway claude-sonnet-4-5,gpt-4o` 会让该 provider 只显示这两个模型 ID。
+例如，`/new-api model my_gateway claude-sonnet-4-5,gpt-4o` 会让该 provider 只显示这两个模型 ID。
 
 ### 移除 provider
 
@@ -70,7 +70,7 @@ Pi 尚未通过扩展 API 提供凭据删除能力。若要同时移除凭据和
 
 ```text
 /logout my_gateway
-/new remove my_gateway
+/new-api remove my_gateway
 ```
 
 扩展不会直接编辑 `auth.json`，因此这套流程同样兼容自定义 pi CredentialStore。
@@ -80,7 +80,7 @@ Pi 尚未通过扩展 API 提供凭据删除能力。若要同时移除凭据和
 动态 provider 的模型目录由 pi 负责触发刷新：
 
 - 打开 `/model` 会在后台开始刷新。修改 `modelAllowlist`、`modelApiOverrides` 或 pi 的 `models.json` 后，也可用这种方式应用新配置。
-- `/new model [provider] <模型ID[,模型ID...]>` 会保存精确模型列表并立即刷新目录。输入 `all` 显示所有返回的模型，输入 `none` 隐藏全部模型。不输入 ID 时会打开当前配置的编辑框。
+- `/new-api model [provider] <模型ID[,模型ID...]>` 会保存精确模型列表并立即刷新目录。输入 `all` 显示所有返回的模型，输入 `none` 隐藏全部模型。不输入 ID 时会打开当前配置的编辑框。
 - `pi update --models` 会立即强制刷新，无需等待后台更新。
 - 刷新成功后，pi 会把各 provider 的模型目录存入 `<agentDir>/models-store.json`。
 - 禁止网络访问时，扩展会直接恢复最近一次成功的目录，不会请求 New。
@@ -91,7 +91,7 @@ Pi 尚未通过扩展 API 提供凭据删除能力。若要同时移除凭据和
 
 ## 配置
 
-`/new add` 和 `/new remove` 会管理 `<agentDir>/extension-settings/provider-new.json`。可用 `/new model` 设置模型白名单；也可直接编辑此文件筛选模型或配置 API 路由：
+`/new-api add` 和 `/new-api remove` 会管理 `<agentDir>/extension-settings/provider-new.json`。可用 `/new-api model` 设置模型白名单；也可直接编辑此文件筛选模型或配置 API 路由：
 
 ```json
 {
@@ -161,7 +161,7 @@ Pi 会在模型发现完成后，按精确模型 ID 应用这些覆盖。Provide
 对于 pi 内置目录中不存在的模型，可运行：
 
 ```text
-/new generate
+/new-api generate
 ```
 
 该命令会刷新当前可用的目录，并将模板写入 `<agentDir>/models-generated.json`。它不会修改由用户维护的 `models.json`；请把需要的 provider 和模型条目复制到该文件中，并与已有内容合并。如果某个 provider 尚无可用目录，请先打开 `/model`，再重新运行生成命令。
@@ -182,7 +182,7 @@ Pi 会在模型发现完成后，按精确模型 ID 应用这些覆盖。Provide
 如果 JSON 解析或配置 schema 校验失败，无效文件会移动为同样格式的时间戳备份，并替换为有效的空配置。每当创建备份时，警告都会使用以下恢复指引：
 
 ```text
-Run /new recover to recover settings from config backups.
+Run /new-api recover to recover settings from config backups.
 ```
 
 恢复流程会检查有效、旧版以及损坏的备份，并在不覆盖现有值的前提下，将 `models-generated.json` 模板合并到 pi 的 `models.json`。它会合并可恢复的扩展设置和由 pi 管理的模型覆盖，并保留有歧义的片段供人工检查。它不会立即删除备份。完成协调后，它会列出已恢复的备份，并在删除这些明确列出的文件及提示运行 `/reload` 前请求用户明确确认。

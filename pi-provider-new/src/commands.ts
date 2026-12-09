@@ -23,7 +23,7 @@ function terminalFileLink(path: string, enabled: boolean): string {
 }
 
 export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState): void {
-	pi.registerCommand("new", {
+	pi.registerCommand("new-api", {
 		description: "Manage New providers and models (add, remove, list, model, generate, recover)",
 		handler: async (args, ctx) => {
 			const input = args.trim();
@@ -56,7 +56,7 @@ export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState):
 
 				const current = readConfig();
 				if (current.providers[name]) {
-					ctx.ui.notify(`Provider "${name}" already exists. Run /new remove ${name} first.`, "error");
+					ctx.ui.notify(`Provider "${name}" already exists. Run /new-api remove ${name} first.`, "error");
 					return;
 				}
 
@@ -104,7 +104,7 @@ export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState):
 			if (action === "model") {
 				const providerNames = Object.keys(readConfig().providers);
 				if (providerNames.length === 0) {
-					ctx.ui.notify("No New providers are configured. Run /new add <name> first.", "info");
+					ctx.ui.notify("No New providers are configured. Run /new-api add <name> first.", "info");
 					return;
 				}
 
@@ -236,7 +236,7 @@ export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState):
 				const current = readConfig();
 				const names = Object.keys(current.providers);
 				if (names.length === 0) {
-					ctx.ui.notify("No New providers configured. Run /new add <name> to add one.", "info");
+					ctx.ui.notify("No New providers configured. Run /new-api add <name> to add one.", "info");
 					return;
 				}
 
@@ -300,7 +300,7 @@ export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState):
 					...(providersWithoutModels.length > 0
 						? [
 								`No discovered models were available for: ${providersWithoutModels.join(", ")}. ` +
-									"Open /model to refresh discovery, then run /new generate again.",
+									"Open /model to refresh discovery, then run /new-api generate again.",
 							]
 						: []),
 				];
@@ -331,8 +331,8 @@ export function registerCommands(pi: ExtensionAPI, state: ProviderRuntimeState):
 			}
 
 			ctx.ui.notify(
-				"Usage: /new add <name> | remove [name] | list | model [provider] <model-id[,model-id...]> | generate | recover. " +
-					"Use /new model with no IDs to edit the list, or /new model all to show every model.",
+				"Usage: /new-api add <name> | remove [name] | list | model [provider] <model-id[,model-id...]> | generate | recover. " +
+					"Use /new-api model with no IDs to edit the list, or /new-api model all to show every model.",
 				"info",
 			);
 		},

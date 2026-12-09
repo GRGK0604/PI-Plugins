@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`pi-provider-new` is a [pi](https://github.com/earendil-works/pi) coding-agent extension that exposes self-hosted [New](https://github.com/QuantumNous/new-api) gateways as pi model providers. It targets **pi SDK v0.84.0+** (`@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent`).
+`pi-provider-new` is a [pi](https://github.com/earendil-works/pi) coding-agent extension that exposes self-hosted [New](https://github.com/QuantumNous/new-api-api) gateways as pi model providers. It targets **pi SDK v0.84.0+** (`@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent`).
 
 `index.ts` is the single Pi entry point and exports only the extension factory. Implementation modules live under `src/`. There is no build step — pi loads the `.ts` entry directly (`package.json` → `pi.extensions`).
 
@@ -31,8 +31,8 @@ Data flow: **config + Pi credential → discover → enrich → route API → bu
 
 - **`config-schema.ts`**: defines strict TypeBox schemas for config versions `0` and `1`, exports their inferred TypeScript types, and selects the schema solely from the declared `version` field during JSON deserialization. Validation errors identify full field paths.
 - **`config.ts`** (`readConfig`/`updateConfig`): stores configuration at `<agentDir>/extension-settings/provider-new.json` as `{ version, providers: { <name>: { baseUrl, modelAllowlist?, modelApiOverrides? } }, settings }`. `updateConfig` is a serialized read-modify-write (module-level promise queue) with atomic temp-file+rename, so concurrent provider setup operations never clobber each other's entries. Invalid config is moved to a timestamped `.json.bak` and reset.
-- **`migration.ts`**: owns legacy configuration compatibility. It archives `<agentDir>/extensions/provider-new.json`, upgrades TypeBox schema `0` files to schema `1`, and directs users to `/new recover` whenever it creates a backup.
-- **`prompts/recovery-instructions.md`**: instructions sent by `/new recover` to guide reconciliation of valid, legacy, or malformed config backups into the canonical extension config, merge `models-generated.json` templates into Pi's `models.json`, and preserve existing values; backup deletion requires explicit user confirmation before `/reload`.
+- **`migration.ts`**: owns legacy configuration compatibility. It archives `<agentDir>/extensions/provider-new.json`, upgrades TypeBox schema `0` files to schema `1`, and directs users to `/new-api recover` whenever it creates a backup.
+- **`prompts/recovery-instructions.md`**: instructions sent by `/new-api recover` to guide reconciliation of valid, legacy, or malformed config backups into the canonical extension config, merge `models-generated.json` templates into Pi's `models.json`, and preserve existing values; backup deletion requires explicit user confirmation before `/reload`.
 - **`http.ts`** (`fetchWithTimeout`): combines a local timeout with `context.signal` via `AbortSignal.any`; throws a `NewError` tagged `aborted | timeout | auth | http | payload | network`.
 - **`models.ts`** (pure, exported logic): parses `/v1/models` and ratio configuration, enriches models from Pi's built-in catalog, applies regex `modelApiOverrides`, computes costs, and builds provider model configs. Metadata and compatibility overrides belong to Pi's `models.json`.
 - **`generated-models.ts`**: builds unknown-model `modelOverrides` templates and atomically writes `<agentDir>/models-generated.json`; it never edits Pi's user-owned `models.json`.
@@ -44,12 +44,12 @@ Data flow: **config + Pi credential → discover → enrich → route API → bu
 
 ## Commands (user-facing)
 
-- `/new add [name]` — prompt for a name and base URL, persist config, register live, and tell the user to run `/login`. Only a best-effort unauthenticated reachability check; auth verification happens later in `refreshModels`.
-- `/new remove [name]` — unregister and delete a config entry. Warns to run `/logout` first because Pi exposes no extension-safe credential deletion. Never edits `auth.json`.
-- `/new list` — uses `ctx.modelRegistry.getProviderAuthStatus(name).configured`; never prints secrets.
-- `/new model [provider] <model-id[,model-id...]>` — sets exact IDs in `modelAllowlist`, refreshes the catalog, and controls which provider models appear in `/model`.
-- `/new generate` — reloads available catalogs and writes unknown-model metadata templates to `<agentDir>/models-generated.json`; users manually merge relevant entries into Pi's `models.json`.
-- `/new recover` — sends the guided recovery instructions from `prompts/recovery-instructions.md` to the agent.
+- `/new-api add [name]` — prompt for a name and base URL, persist config, register live, and tell the user to run `/login`. Only a best-effort unauthenticated reachability check; auth verification happens later in `refreshModels`.
+- `/new-api remove [name]` — unregister and delete a config entry. Warns to run `/logout` first because Pi exposes no extension-safe credential deletion. Never edits `auth.json`.
+- `/new-api list` — uses `ctx.modelRegistry.getProviderAuthStatus(name).configured`; never prints secrets.
+- `/new-api model [provider] <model-id[,model-id...]>` — sets exact IDs in `modelAllowlist`, refreshes the catalog, and controls which provider models appear in `/model`.
+- `/new-api generate` — reloads available catalogs and writes unknown-model metadata templates to `<agentDir>/models-generated.json`; users manually merge relevant entries into Pi's `models.json`.
+- `/new-api recover` — sends the guided recovery instructions from `prompts/recovery-instructions.md` to the agent.
 
 ## Conventions
 

@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Breaking Changes
 
-- Replace separate provider, model selection, template generation, and recovery commands with `/new` subcommands (`add`, `remove`, `list`, `model`, `generate`, and `recover`).
+- Replace separate provider, model selection, template generation, and recovery commands with `/new-api` subcommands (`add`, `remove`, `list`, `model`, `generate`, and `recover`).
 
 ## [0.5.1] - 2026-10-08
 
@@ -29,8 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Added the `/new recover` prompt template to reconcile settings from legacy or malformed config backups, merge `models-generated.json` templates into Pi's `models.json`, confirm exact backup deletion, and guide the subsequent `/reload`.
-- Added `/new generate` to reload available catalogs and atomically write unknown-model override templates to `<agentDir>/models-generated.json` for manual merging into Pi's `models.json`.
+- Added the `/new-api recover` prompt template to reconcile settings from legacy or malformed config backups, merge `models-generated.json` templates into Pi's `models.json`, confirm exact backup deletion, and guide the subsequent `/reload`.
+- Added `/new-api generate` to reload available catalogs and atomically write unknown-model override templates to `<agentDir>/models-generated.json` for manual merging into Pi's `models.json`.
 - Added ordered regular-expression API routing through `modelApiOverrides`; the first matching rule is authoritative over advertised gateway endpoint metadata.
 
 ### Changed
@@ -42,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Changed unknown-model defaults to a 128,000-token context window and 32,768 maximum output tokens.
 - Pi now applies all user model metadata and compatibility patches after dynamic New model discovery.
 - Moved extension configuration from `<agentDir>/extensions/` to `<agentDir>/extension-settings/`; added top-level schema `version: 1` and automatic migration for existing configuration.
-- Config JSON is now validated during deserialization with explicit TypeBox schemas for versions `0` and `1`, selected solely by the declared `version` field, with field-specific validation errors. Schema `1` treats `modelApiOverrides` as optional and an omitted value as no routing overrides. Legacy-path, schema `0`, and invalid configuration files are moved to timestamped `extension-settings/provider-new.YYMMDD-HHMMSS.json.bak` archives, and all successful archive messages direct users to `/new recover`.
+- Config JSON is now validated during deserialization with explicit TypeBox schemas for versions `0` and `1`, selected solely by the declared `version` field, with field-specific validation errors. Schema `1` treats `modelApiOverrides` as optional and an omitted value as no routing overrides. Legacy-path, schema `0`, and invalid configuration files are moved to timestamped `extension-settings/provider-new.YYMMDD-HHMMSS.json.bak` archives, and all successful archive messages direct users to `/new-api recover`.
 - Replaced the shared 3-second HTTP timeout with endpoint-specific limits: 15 seconds for model discovery, 10 seconds for optional ratio metadata, and 5 seconds for the add-provider reachability check.
 
 ### Removed
@@ -63,8 +63,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Require `@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent` v0.80.8 or newer.
 - Providers now register immediately with an intentional empty catalog, making `/login <provider>` available before the first model discovery.
-- `/new add` saves only the gateway configuration and directs users through Pi-owned `/login <provider>` credential entry.
-- `/new list` now uses Pi's supported provider authentication status API.
+- `/new-api add` saves only the gateway configuration and directs users through Pi-owned `/login <provider>` credential entry.
+- `/new-api list` now uses Pi's supported provider authentication status API.
 - Successful model catalogs retain existing enrichment, cost calculation, API routing, configured overrides, and generated unknown-model templates.
 - Model discovery now parses each entry's `owned_by` and `supported_endpoint_types`, and routes models (including generated unknown-model templates) to an API the gateway actually advertises, falling back to enriched/default APIs only when no advertised endpoint is usable.
 - `modelOverrides` entries for known (enriched) models are now applied as partial patches: only the fields present in the JSON are overridden, and unspecified fields keep their built-in values.
@@ -72,8 +72,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Removed
 
 - Direct `auth.json` reads and all removed `modelRegistry.authStorage` access.
-- API-key collection and direct credential mutation from `/new add`.
-- Credential deletion from `/new remove`; run `/logout <provider>` before removing the extension configuration because Pi v0.80.8 does not expose extension-safe logout.
+- API-key collection and direct credential mutation from `/new-api add`.
+- Credential deletion from `/new-api remove`; run `/logout <provider>` before removing the extension configuration because Pi v0.80.8 does not expose extension-safe logout.
 
 ## [0.3.0] - 2026-06-05
 
