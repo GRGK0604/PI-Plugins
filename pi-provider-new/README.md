@@ -1,6 +1,6 @@
 # pi-provider-new
 
-将 [pi](https://github.com/earendil-works/pi) 连接到一个或多个自托管的 [New](https://github.com/QuantumNous/new-api-api) 网关。扩展要求 Pi Coding Agent 为 **v0.84.0 或更高版本**。
+将 [pi](https://github.com/earendil-works/pi) 连接到一个或多个自托管的 [New](https://github.com/QuantumNous/new-api) 网关。扩展要求 Pi Coding Agent 为 **v0.84.0 或更高版本**。
 
 每个网关都会在 pi 中注册为独立的命名 provider。扩展可以：
 

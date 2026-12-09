@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`pi-provider-new` is a [pi](https://github.com/earendil-works/pi) coding-agent extension that exposes self-hosted [New](https://github.com/QuantumNous/new-api-api) gateways as pi model providers. It targets **pi SDK v0.84.0+** (`@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent`).
+`pi-provider-new` is a [pi](https://github.com/earendil-works/pi) coding-agent extension that exposes self-hosted [New](https://github.com/QuantumNous/new-api) gateways as pi model providers. It targets **pi SDK v0.84.0+** (`@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent`).
 
 `index.ts` is the single Pi entry point and exports only the extension factory. Implementation modules live under `src/`. There is no build step — pi loads the `.ts` entry directly (`package.json` → `pi.extensions`).
 
