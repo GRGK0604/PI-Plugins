@@ -1,11 +1,5 @@
 # pi-provider-new
 
-[![CI](https://github.com/GRGK0604/PI-Plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/GRGK0604/PI-Plugins/actions/workflows/ci.yml)
-[![pi package catalog](https://img.shields.io/badge/pi-package%20catalog-5B5BD6.svg)](https://pi.dev/packages/pi-provider-new)
-[![npm](https://img.shields.io/npm/v/pi-provider-new.svg)](https://www.npmjs.com/package/pi-provider-new)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![社区 | Linux.do](https://img.shields.io/badge/社区-Linux.do-blue.svg)](https://linux.do/)
-
 将 [pi](https://github.com/earendil-works/pi) 连接到一个或多个自托管的 [New](https://github.com/QuantumNous/new-api) 网关。扩展要求 Pi Coding Agent 为 **v0.84.0 或更高版本**。
 
 每个网关都会在 pi 中注册为独立的命名 provider。扩展可以：
