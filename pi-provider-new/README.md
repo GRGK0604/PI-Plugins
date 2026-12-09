@@ -20,11 +20,18 @@
 pi install npm:pi-provider-new
 ```
 
-也可以克隆仓库，再从子目录安装：
+也可以直接从 GitHub 安装整个插件仓库：
+
+```bash
+pi install git:github.com/GRGK0604/PI-Plugins
+```
+
+从本地源码安装：
 
 ```bash
 git clone https://github.com/GRGK0604/PI-Plugins.git
-pi install ./PI-Plugins/pi-provider-new
+cd PI-Plugins
+pi install .
 ```
 
 ## 快速上手

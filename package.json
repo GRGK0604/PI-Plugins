@@ -1,0 +1,23 @@
+{
+  "name": "pi-plugins",
+  "version": "0.1.0",
+  "description": "Pi plugin collection",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GRGK0604/PI-Plugins.git"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./pi-provider-new/index.ts"
+    ]
+  }
+}

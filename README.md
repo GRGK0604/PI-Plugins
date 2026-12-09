@@ -12,12 +12,18 @@ Pi 插件集合。目前包含以下插件：
 pi install npm:pi-provider-new
 ```
 
-从源码安装：
+直接从 GitHub 安装：
+
+```bash
+pi install git:github.com/GRGK0604/PI-Plugins
+```
+
+从本地源码安装：
 
 ```bash
 git clone https://github.com/GRGK0604/PI-Plugins.git
 cd PI-Plugins
-pi install ./pi-provider-new
+pi install .
 ```
 
 本仓库使用 [MIT License](LICENSE)。
